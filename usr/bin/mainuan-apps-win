@@ -1,0 +1,3 @@
+#!/bin/sh
+# Mainuan APPS WIN launcher
+exec python3 /usr/share/mainuan-apps-win/main.py "$@"

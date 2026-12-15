@@ -1,0 +1,22 @@
+#!/bin/sh
+# never abort: a failing optional step must not break dpkg
+if [ "$1" = "remove" ] || [ "$1" = "purge" ]; then
+    command -v update-desktop-database >/dev/null 2>&1 && update-desktop-database -q /usr/share/applications || true
+    command -v gtk-update-icon-cache >/dev/null 2>&1 && gtk-update-icon-cache -q -t -f /usr/share/icons/hicolor || true
+    python3 - <<'PYEOF' >/dev/null 2>&1 || true
+import configparser, os
+f = '/etc/xdg/mimeapps.list'
+if os.path.exists(f):
+    cp = configparser.RawConfigParser(strict=False, delimiters=('=',)); cp.optionxform = str
+    cp.read(f, encoding='utf-8')
+    did = 'org.mainuan.appswin.desktop'
+    if cp.has_section('Default Applications'):
+        for k, v in list(cp.items('Default Applications')):
+            vals = [x for x in v.split(';') if x and x != did]
+            if vals: cp.set('Default Applications', k, ';'.join(vals) + ';')
+            else: cp.remove_option('Default Applications', k)
+    with open(f, 'w', encoding='utf-8') as fh: cp.write(fh, space_around_delimiters=False)
+PYEOF
+fi
+# "/APPS WINDOWS" is deliberately kept: it holds the user's installed Windows apps.
+exit 0

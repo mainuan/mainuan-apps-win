@@ -1,0 +1,28 @@
+#!/bin/sh
+set +e
+# Never fail the installation because of optional post-install refreshes.
+if [ "$1" = "configure" ]; then
+    /usr/lib/mainuan-apps-win/mainuan-apps-win-helper init >/dev/null 2>&1 || true
+    if command -v update-desktop-database >/dev/null 2>&1; then
+        update-desktop-database -q /usr/share/applications >/dev/null 2>&1 || true
+    fi
+    if command -v gtk-update-icon-cache >/dev/null 2>&1; then
+        gtk-update-icon-cache -q -t -f /usr/share/icons/hicolor >/dev/null 2>&1 || true
+    fi
+    # system-wide default for double click on .exe / .msi (users can still change it)
+    python3 - <<'PYEOF' >/dev/null 2>&1 || true
+import configparser, os
+f = '/etc/xdg/mimeapps.list'
+cp = configparser.RawConfigParser(strict=False, delimiters=('=',)); cp.optionxform = str
+cp.read(f, encoding='utf-8')
+if not cp.has_section('Default Applications'): cp.add_section('Default Applications')
+did = 'org.mainuan.appswin.desktop'
+for mt in ('application/vnd.microsoft.portable-executable', 'application/x-ms-dos-executable',
+           'application/x-msdownload', 'application/x-dosexec', 'application/x-msi'):
+    cur = [x for x in cp.get('Default Applications', mt, fallback='').split(';') if x and x != did]
+    cp.set('Default Applications', mt, ';'.join([did] + cur) + ';')
+os.makedirs('/etc/xdg', exist_ok=True)
+with open(f, 'w', encoding='utf-8') as fh: cp.write(fh, space_around_delimiters=False)
+PYEOF
+fi
+exit 0

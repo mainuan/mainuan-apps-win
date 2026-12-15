@@ -1,0 +1,15 @@
+Package: mainuan-apps-win
+Version: 1.7.0
+Section: utils
+Priority: optional
+Architecture: all
+Depends: python3 (>= 3.10), python3-gi, python3-gi-cairo, gir1.2-gtk-3.0, gir1.2-gdkpixbuf-2.0, wine | wine64, winetricks, cabextract, unzip, p7zip-full, winbind, ca-certificates, pkexec | policykit-1, apt, dpkg, e2fsprogs, desktop-file-utils
+Recommends: upx-ucl, innoextract, libvulkan1, mesa-vulkan-drivers, vulkan-tools, gamemode
+Suggests: umu-launcher, mangohud, flatpak
+Maintainer: David Caixinha <tugatechlab.contacto@gmail.com>
+Installed-Size: 600
+Description: Install and manage Windows apps (EXE/MSI) with WINE
+ Mainuan APPS WIN installs Windows programs on Linux through WINE: progress
+ bar, automatic winetricks dependencies (.NET, Visual C++), menu integration
+ and uninstall. Games get DXVK / VKD3D or Proton-GE (umu-launcher). Apps are
+ kept in the protected /APPS WINDOWS folder.
