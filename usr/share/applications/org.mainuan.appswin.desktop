@@ -1,0 +1,26 @@
+[Desktop Entry]
+Type=Application
+Name=Mainuan APPS WIN
+Name[pt]=Mainuan APPS WIN
+Name[pt_BR]=Mainuan APPS WIN
+GenericName=Windows Apps
+GenericName[pt]=Apps Windows
+GenericName[pt_BR]=Apps do Windows
+GenericName[es]=Apps de Windows
+GenericName[fr]=Applications Windows
+Comment=Install and manage Windows apps (EXE / MSI) on Linux
+Comment[pt]=Instale e gira apps Windows (EXE / MSI) no Linux
+Comment[pt_BR]=Instale e gerencie apps do Windows (EXE / MSI) no Linux
+Comment[es]=Instala y gestiona apps de Windows (EXE / MSI) en Linux
+Comment[fr]=Installez et gérez des applications Windows (EXE / MSI) sous Linux
+Exec=mainuan-apps-win %F
+Icon=org.mainuan.appswin
+Terminal=false
+Categories=System;Utility;
+StartupNotify=true
+StartupWMClass=org.mainuan.appswin
+MimeType=application/vnd.microsoft.portable-executable;application/x-ms-dos-executable;application/x-msdownload;application/x-dosexec;application/x-msi;
+Keywords=wine;windows;exe;msi;install;winetricks;
+Keywords[pt]=wine;windows;exe;msi;instalar;winetricks;
+Keywords[es]=wine;windows;exe;msi;instalar;winetricks;
+Keywords[fr]=wine;windows;exe;msi;installer;winetricks;

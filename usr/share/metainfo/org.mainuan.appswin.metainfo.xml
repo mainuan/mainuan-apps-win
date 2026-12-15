@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>org.mainuan.appswin</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>Mainuan APPS WIN</name>
+  <summary>Install and manage Windows apps (EXE / MSI) on Linux</summary>
+  <description>
+    <p>Mainuan APPS WIN installs Windows programs (EXE and MSI) on Linux using WINE, with a progress bar, automatic winetricks dependencies (.NET, Visual C++), menu integration and one-click uninstall.</p>
+  </description>
+  <launchable type="desktop-id">org.mainuan.appswin.desktop</launchable>
+  <provides><binary>mainuan-apps-win</binary></provides>
+  <developer_name>David Caixinha</developer_name>
+  <releases><release version="1.7.0" date="2026-12-15"/></releases>
+</component>
