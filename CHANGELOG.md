@@ -89,3 +89,7 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versio
 ## [1.0.0] - 2026-12
 ### Added
 - First release: install EXE / MSI through WINE with progress bar, automatic winetricks dependencies, protected `/APPS WINDOWS` folder, menu integration, uninstall, light / dark theme, pt-PT / pt-BR / es / fr / en.
+
+# 👤 Autor
+
+Desenvolvido e mantido por David Caixinha.
